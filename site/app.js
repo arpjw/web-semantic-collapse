@@ -46,6 +46,7 @@ async function init() {
   renderQuadrant();
   renderDomainTable();
   setupTopicLeaderboard();
+  renderMechanismsAndForensics();
   renderPanelTable();
 }
 
@@ -431,6 +432,63 @@ function setupTopicLeaderboard() {
   df.addEventListener("change", render);
   document.getElementById("topic-sort").addEventListener("change", render);
   render();
+}
+
+function renderMechanismsAndForensics() {
+  const mGrid = document.getElementById("mechanisms-grid");
+  if (mGrid && DATA.clone_density && DATA.claim_decomposition && DATA.keyword_control) {
+    const cd = DATA.clone_density;
+    const clm = DATA.claim_decomposition;
+    const kw = DATA.keyword_control;
+    const cards = [
+      {
+        label: "Cross-Site Near-Clones (findSimilar)",
+        value: `${cd.web.clones_75_mult.toFixed(2)}× more`,
+        sub: `2019→2025 web (p=${fmtP(cd.web.clones_75_p)}); Academic: ${cd.academic.clones_75_mult.toFixed(2)}× (p=${fmtP(cd.academic.clones_75_p)})`,
+        cls: "neg",
+      },
+      {
+        label: "Ideas vs. Prose (Style-Stripped)",
+        value: `${clm.web.idea_share_pct.toFixed(0)}% ideas`,
+        sub: `Raw ${clm.web.raw_pct}% vs Claims ${clm.web.claims_pct}% (r=${clm.corr_r.toFixed(2)}, n=${clm.n_topics_total})`,
+        cls: "neg",
+      },
+      {
+        label: "Non-Neural Keyword Control (BM25)",
+        value: `${kw.web.orth_pct.toFixed(1)}%`,
+        sub: `Pure keyword search (p=${fmtP(kw.web.orth_p)}); rules out neural-ranker bias`,
+        cls: "neg",
+      },
+    ];
+    mGrid.innerHTML = cards
+      .map(
+        (c) => `<div class="kpi"><div class="kpi-label">${c.label}</div><div class="kpi-value ${c.cls}">${c.value}</div><div class="kpi-sub">${c.sub}</div></div>`
+      )
+      .join("");
+  }
+
+  const fGrid = document.getElementById("forensic-grid");
+  if (fGrid && DATA.forensic) {
+    const renderCase = (title, obj) => {
+      const list = (yr) =>
+        (obj[yr] || [])
+          .slice(0, 3)
+          .map(
+            (x) => `<div class="doc-card" style="cursor:default;"><div class="doc-title"><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a></div><div class="doc-meta">${x.host} · ${x.date}</div></div>`
+          )
+          .join("");
+      return `<div>
+        <div style="font-weight:600;font-size:13.5px;margin-bottom:8px;">${title}</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-blue);margin-bottom:4px;">2019 (BESPOKE / STUDIO / ENGINEERING)</div>
+        ${list("2019")}
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-red);margin:8px 0 4px;">2025 (HOMOGENIZED TEMPLATES)</div>
+        ${list("2025")}
+      </div>`;
+    };
+    fGrid.innerHTML =
+      renderCase("API Rate Limiting (−20% collapse)", DATA.forensic.tech_api_rate_limit) +
+      renderCase("Wheel Throwing & Ceramics (−18% collapse)", DATA.forensic.craft_ceramics);
+  }
 }
 
 function renderPanelTable() {

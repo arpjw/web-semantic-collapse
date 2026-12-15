@@ -3,11 +3,13 @@
     "annual_cells": 2700,
     "annual_docs_total": 92104,
     "annual_cells_k15": 2683,
-    "quarterly_cells": 960,
-    "quarterly_docs_total": 28294,
+    "quarterly_cells": 2879,
+    "quarterly_docs_total": 84930,
     "panel_cells": 135,
     "panel_docs_total": 4687,
-    "total_docs_analyzed": 125085
+    "total_docs_analyzed": 189572,
+    "keyword_docs_total": 3543,
+    "clone_docs_total": 4308
   },
   "robustness": {
     "bge_vs_minilm_r": 0.7009,
@@ -125,57 +127,57 @@
       }
     },
     "quarterly_non_academic_orth": {
-      "n_obs": 768,
-      "n_clusters": 32,
+      "n_obs": 2303,
+      "n_clusters": 96,
       "pre_slope": {
-        "coef": 0.00831784259468771,
-        "se": 0.012247704269474675,
-        "t": 0.6791348330820267,
-        "p": 0.502091933266708
+        "coef": -0.0032506074815517308,
+        "se": 0.006729067537804275,
+        "t": -0.48306952832463596,
+        "p": 0.6301577905919689
       },
       "level_step": {
-        "coef": -0.05340315177514872,
-        "se": 0.07862194330738721,
-        "t": -0.6792397838140314,
-        "p": 0.5020263511757729
+        "coef": -0.11630915995836495,
+        "se": 0.04470256187389195,
+        "t": -2.6018455113708834,
+        "p": 0.010756231828897653
       },
       "slope_change": {
-        "coef": -0.040869266046167384,
-        "se": 0.012754353052322035,
-        "t": -3.204338619019708,
-        "p": 0.0031293518728413186
+        "coef": -0.02462199970148643,
+        "se": 0.006922475932519057,
+        "t": -3.556819834623332,
+        "p": 0.0005875691642911262
       },
       "post_slope": {
-        "coef": -0.032551423451479676,
-        "se": 0.006612285601390915,
-        "p": 2.678841353369152e-05
+        "coef": -0.02787260718303816,
+        "se": 0.0036713446729043494,
+        "p": 2.1591592329650555e-11
       }
     },
     "quarterly_academic_orth": {
-      "n_obs": 192,
-      "n_clusters": 8,
+      "n_obs": 576,
+      "n_clusters": 24,
       "pre_slope": {
-        "coef": 0.03652082563392696,
-        "se": 0.02700423924597795,
-        "t": 1.352410830805627,
-        "p": 0.21830299686350646
+        "coef": 0.022336583068131046,
+        "se": 0.012004567492159791,
+        "t": 1.8606737046311013,
+        "p": 0.07562348041107578
       },
       "level_step": {
-        "coef": -0.22401540016009336,
-        "se": 0.19178578424887716,
-        "t": -1.1680500775249973,
-        "p": 0.2810253006015112
+        "coef": -0.16164595402088447,
+        "se": 0.08546649874812277,
+        "t": -1.8913370313351574,
+        "p": 0.07123970379173733
       },
       "slope_change": {
-        "coef": -0.03009365897914384,
-        "se": 0.03189397616176538,
-        "t": -0.9435530655227689,
-        "p": 0.37681605120936285
+        "coef": -0.011878048823123122,
+        "se": 0.014471415652412903,
+        "t": -0.8207938399684226,
+        "p": 0.420189979925668
       },
       "post_slope": {
-        "coef": 0.006427166654783118,
-        "se": 0.013129736581825167,
-        "p": 0.6394451994857122
+        "coef": 0.010458534245007924,
+        "se": 0.007771636369069443,
+        "p": 0.19150607871290354
       }
     }
   },
@@ -777,5 +779,692 @@
         "2021": 6.076
       }
     }
-  ]
+  ],
+  "keyword_control": {
+    "n_cells_k5": 372,
+    "n_docs": 3543,
+    "web": {
+      "n_topics": 46,
+      "orth_pre": 3.974,
+      "orth_post": 3.766,
+      "orth_pct": -5.23,
+      "orth_p": 8.888008101141799e-07,
+      "gzip_delta": -0.0153,
+      "gzip_p": 5.452593881657149e-06
+    },
+    "academic": {
+      "n_topics": 12,
+      "orth_pre": 4.001,
+      "orth_post": 3.913,
+      "orth_pct": -2.21,
+      "orth_p": 0.1465345037503547,
+      "gzip_delta": -0.0118,
+      "gzip_p": 0.1971887547802891
+    },
+    "its_web": {
+      "n_obs": 292,
+      "n_clusters": 48,
+      "pre_slope": {
+        "coef": 0.004878686492671522,
+        "se": 0.016095955683406597,
+        "t": 0.3031001444481476,
+        "p": 0.7631511243940813
+      },
+      "level_step": {
+        "coef": -0.08698249322456422,
+        "se": 0.07292118784058002,
+        "t": -1.1928288032653138,
+        "p": 0.238923589508784
+      },
+      "slope_change": {
+        "coef": -0.0949541008544003,
+        "se": 0.027638523734885193,
+        "t": -3.4355706464361466,
+        "p": 0.001245963396739478
+      },
+      "post_slope": {
+        "coef": -0.09007541436172878,
+        "se": 0.024647134830163207,
+        "p": 0.0006477120319255586
+      }
+    }
+  },
+  "clone_density": {
+    "web": {
+      "n_2019": 157,
+      "n_2025": 160,
+      "top5_cos_2019": 0.6582,
+      "top5_cos_2025": 0.7163,
+      "top5_cos_p": 1.7092134645379877e-06,
+      "clones_75_2019": 1.28,
+      "clones_75_2025": 2.4,
+      "clones_75_mult": 1.87,
+      "clones_75_p": 1.0988272622870178e-05,
+      "clones_80_2019": 0.605,
+      "clones_80_2025": 1.113,
+      "clones_80_mult": 1.84,
+      "clones_80_p": 0.0012009339900386508
+    },
+    "academic": {
+      "n_2019": 40,
+      "n_2025": 40,
+      "top5_cos_2019": 0.667,
+      "top5_cos_2025": 0.6772,
+      "top5_cos_p": 0.7412370834319907,
+      "clones_75_2019": 1.55,
+      "clones_75_2025": 1.4,
+      "clones_75_mult": 0.9,
+      "clones_75_p": 0.7388281801990451,
+      "clones_80_2019": 0.8,
+      "clones_80_2025": 0.55,
+      "clones_80_mult": 0.69,
+      "clones_80_p": 0.3275285455978738
+    },
+    "by_domain": [
+      {
+        "domain": "commercial_seo",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.609,
+        "top5_cos_2025": 0.7795,
+        "top5_cos_p": 0.00010280178637094421,
+        "clones_75_2019": 1.05,
+        "clones_75_2025": 4.7,
+        "clones_75_mult": 4.48,
+        "clones_75_p": 1.5156277563619594e-05,
+        "clones_80_2019": 0.45,
+        "clones_80_2025": 2.15,
+        "clones_80_mult": 4.78,
+        "clones_80_p": 0.0004814691751256686
+      },
+      {
+        "domain": "health_wellness",
+        "n_2019": 19,
+        "n_2025": 20,
+        "top5_cos_2019": 0.716,
+        "top5_cos_2025": 0.7434,
+        "top5_cos_p": 0.454878183215353,
+        "clones_75_2019": 2.263,
+        "clones_75_2025": 3.55,
+        "clones_75_mult": 1.57,
+        "clones_75_p": 0.08049775307928998,
+        "clones_80_2019": 1.053,
+        "clones_80_2025": 1.3,
+        "clones_80_mult": 1.24,
+        "clones_80_p": 0.5805290102306998
+      },
+      {
+        "domain": "marketing_sales",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.6925,
+        "top5_cos_2025": 0.726,
+        "top5_cos_p": 0.27169728497985224,
+        "clones_75_2019": 1.65,
+        "clones_75_2025": 2.9,
+        "clones_75_mult": 1.76,
+        "clones_75_p": 0.17495866248066205,
+        "clones_80_2019": 0.7,
+        "clones_80_2025": 1.45,
+        "clones_80_mult": 2.07,
+        "clones_80_p": 0.17036306567026918
+      },
+      {
+        "domain": "tech_coding",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.6768,
+        "top5_cos_2025": 0.7236,
+        "top5_cos_p": 0.0315986474729634,
+        "clones_75_2019": 1.0,
+        "clones_75_2025": 1.85,
+        "clones_75_mult": 1.85,
+        "clones_75_p": 0.11580360708790863,
+        "clones_80_2019": 0.45,
+        "clones_80_2025": 0.85,
+        "clones_80_mult": 1.89,
+        "clones_80_p": 0.24697335920136182
+      },
+      {
+        "domain": "startup_business",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.6436,
+        "top5_cos_2025": 0.6531,
+        "top5_cos_p": 0.7166068363578141,
+        "clones_75_2019": 0.9,
+        "clones_75_2025": 0.55,
+        "clones_75_mult": 0.61,
+        "clones_75_p": 0.32547377662160804,
+        "clones_80_2019": 0.35,
+        "clones_80_2025": 0.2,
+        "clones_80_mult": 0.57,
+        "clones_80_p": 0.3556525408680004
+      },
+      {
+        "domain": "news_analysis",
+        "n_2019": 19,
+        "n_2025": 20,
+        "top5_cos_2019": 0.7102,
+        "top5_cos_2025": 0.7283,
+        "top5_cos_p": 0.6101942519975015,
+        "clones_75_2019": 2.105,
+        "clones_75_2025": 2.3,
+        "clones_75_mult": 1.09,
+        "clones_75_p": 0.8063650449312415,
+        "clones_80_2019": 1.421,
+        "clones_80_2025": 1.0,
+        "clones_80_mult": 0.7,
+        "clones_80_p": 0.5183521970355779
+      },
+      {
+        "domain": "academic_cs_ml",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.6671,
+        "top5_cos_2025": 0.688,
+        "top5_cos_p": 0.5336923951189448,
+        "clones_75_2019": 1.3,
+        "clones_75_2025": 1.35,
+        "clones_75_mult": 1.04,
+        "clones_75_p": 0.9320049562321004,
+        "clones_80_2019": 0.6,
+        "clones_80_2025": 0.45,
+        "clones_80_mult": 0.75,
+        "clones_80_p": 0.6276312435532748
+      },
+      {
+        "domain": "academic_bio_phys",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.6669,
+        "top5_cos_2025": 0.6664,
+        "top5_cos_p": 0.9923792916251838,
+        "clones_75_2019": 1.8,
+        "clones_75_2025": 1.45,
+        "clones_75_mult": 0.81,
+        "clones_75_p": 0.6162794335576713,
+        "clones_80_2019": 1.0,
+        "clones_80_2025": 0.65,
+        "clones_80_mult": 0.65,
+        "clones_80_p": 0.3949201301607267
+      },
+      {
+        "domain": "food_lifestyle",
+        "n_2019": 19,
+        "n_2025": 20,
+        "top5_cos_2019": 0.6298,
+        "top5_cos_2025": 0.7305,
+        "top5_cos_p": 0.001730327701989744,
+        "clones_75_2019": 0.684,
+        "clones_75_2025": 2.55,
+        "clones_75_mult": 3.73,
+        "clones_75_p": 0.008073732519181243,
+        "clones_80_2019": 0.211,
+        "clones_80_2025": 1.3,
+        "clones_80_mult": 6.18,
+        "clones_80_p": 0.01559816897815119
+      },
+      {
+        "domain": "humanities_criticism",
+        "n_2019": 20,
+        "n_2025": 20,
+        "top5_cos_2019": 0.5914,
+        "top5_cos_2025": 0.6462,
+        "top5_cos_p": 0.1221219498395145,
+        "clones_75_2019": 0.65,
+        "clones_75_2025": 0.8,
+        "clones_75_mult": 1.23,
+        "clones_75_p": 0.6068376303454504,
+        "clones_80_2019": 0.25,
+        "clones_80_2025": 0.65,
+        "clones_80_mult": 2.6,
+        "clones_80_p": 0.04767977858426351
+      }
+    ],
+    "n_docs": 4308
+  },
+  "claim_decomposition": {
+    "n_topics_total": 60,
+    "corr_r": 0.5839,
+    "corr_p": 9.705435760074363e-07,
+    "web": {
+      "n_topics": 48,
+      "raw_pct": -6.45,
+      "raw_p": 1.4161101753787058e-05,
+      "claims_pct": -2.65,
+      "claims_p": 0.052351469465423704,
+      "idea_share_pct": 41.1
+    },
+    "academic": {
+      "n_topics": 12,
+      "raw_pct": 5.63,
+      "claims_pct": 5.8,
+      "claims_p": 0.26400868026767677
+    },
+    "by_domain": [
+      {
+        "domain": "academic_bio_phys",
+        "n_topics": 6,
+        "raw_pct": 2.06,
+        "claims_pct": 7.57
+      },
+      {
+        "domain": "academic_cs_ml",
+        "n_topics": 6,
+        "raw_pct": 9.2,
+        "claims_pct": 4.02
+      },
+      {
+        "domain": "commercial_seo",
+        "n_topics": 6,
+        "raw_pct": -7.55,
+        "claims_pct": -7.07
+      },
+      {
+        "domain": "food_lifestyle",
+        "n_topics": 6,
+        "raw_pct": -5.82,
+        "claims_pct": 5.39
+      },
+      {
+        "domain": "health_wellness",
+        "n_topics": 6,
+        "raw_pct": -2.0,
+        "claims_pct": -2.52
+      },
+      {
+        "domain": "humanities_criticism",
+        "n_topics": 6,
+        "raw_pct": -10.58,
+        "claims_pct": -8.75
+      },
+      {
+        "domain": "marketing_sales",
+        "n_topics": 6,
+        "raw_pct": -2.61,
+        "claims_pct": -1.09
+      },
+      {
+        "domain": "news_analysis",
+        "n_topics": 6,
+        "raw_pct": -7.63,
+        "claims_pct": -2.17
+      },
+      {
+        "domain": "startup_business",
+        "n_topics": 6,
+        "raw_pct": -9.59,
+        "claims_pct": 0.25
+      },
+      {
+        "domain": "tech_coding",
+        "n_topics": 6,
+        "raw_pct": -5.79,
+        "claims_pct": -5.26
+      }
+    ],
+    "topics": [
+      {
+        "domain": "commercial_seo",
+        "topic_id": "seo_index_funds",
+        "raw_pct": -31.04,
+        "claims_pct": -14.2
+      },
+      {
+        "domain": "commercial_seo",
+        "topic_id": "seo_emergency_fund",
+        "raw_pct": 4.15,
+        "claims_pct": -9.33
+      },
+      {
+        "domain": "commercial_seo",
+        "topic_id": "seo_credit_score",
+        "raw_pct": -3.5,
+        "claims_pct": -22.1
+      },
+      {
+        "domain": "commercial_seo",
+        "topic_id": "seo_roth_ira",
+        "raw_pct": -9.29,
+        "claims_pct": -27.17
+      },
+      {
+        "domain": "commercial_seo",
+        "topic_id": "seo_mortgage_refi",
+        "raw_pct": -4.19,
+        "claims_pct": 16.53
+      },
+      {
+        "domain": "commercial_seo",
+        "topic_id": "seo_term_life",
+        "raw_pct": -1.45,
+        "claims_pct": 13.83
+      },
+      {
+        "domain": "health_wellness",
+        "topic_id": "hlth_sleep_hygiene",
+        "raw_pct": 6.27,
+        "claims_pct": 8.73
+      },
+      {
+        "domain": "health_wellness",
+        "topic_id": "hlth_creatine",
+        "raw_pct": 2.51,
+        "claims_pct": -5.05
+      },
+      {
+        "domain": "health_wellness",
+        "topic_id": "hlth_vitamin_d",
+        "raw_pct": -2.58,
+        "claims_pct": -12.65
+      },
+      {
+        "domain": "health_wellness",
+        "topic_id": "hlth_meditation_stress",
+        "raw_pct": -18.26,
+        "claims_pct": -26.21
+      },
+      {
+        "domain": "health_wellness",
+        "topic_id": "hlth_strength_training",
+        "raw_pct": -19.69,
+        "claims_pct": -14.17
+      },
+      {
+        "domain": "health_wellness",
+        "topic_id": "hlth_intermittent_fasting",
+        "raw_pct": 19.73,
+        "claims_pct": 34.22
+      },
+      {
+        "domain": "marketing_sales",
+        "topic_id": "mkt_cold_email",
+        "raw_pct": 0.62,
+        "claims_pct": 10.37
+      },
+      {
+        "domain": "marketing_sales",
+        "topic_id": "mkt_landing_page_cro",
+        "raw_pct": -7.63,
+        "claims_pct": -6.54
+      },
+      {
+        "domain": "marketing_sales",
+        "topic_id": "mkt_email_deliverability",
+        "raw_pct": 0.51,
+        "claims_pct": 4.75
+      },
+      {
+        "domain": "marketing_sales",
+        "topic_id": "mkt_customer_churn",
+        "raw_pct": -7.53,
+        "claims_pct": 3.14
+      },
+      {
+        "domain": "marketing_sales",
+        "topic_id": "mkt_seo_backlinks",
+        "raw_pct": 6.74,
+        "claims_pct": -6.67
+      },
+      {
+        "domain": "marketing_sales",
+        "topic_id": "mkt_content_marketing",
+        "raw_pct": -8.38,
+        "claims_pct": -11.56
+      },
+      {
+        "domain": "tech_coding",
+        "topic_id": "tech_python_clean",
+        "raw_pct": -3.85,
+        "claims_pct": -10.75
+      },
+      {
+        "domain": "tech_coding",
+        "topic_id": "tech_docker_intro",
+        "raw_pct": 17.3,
+        "claims_pct": 13.68
+      },
+      {
+        "domain": "tech_coding",
+        "topic_id": "tech_sql_indexing",
+        "raw_pct": -19.09,
+        "claims_pct": -13.44
+      },
+      {
+        "domain": "tech_coding",
+        "topic_id": "tech_git_rebase",
+        "raw_pct": -14.64,
+        "claims_pct": 1.74
+      },
+      {
+        "domain": "tech_coding",
+        "topic_id": "tech_rest_graphql",
+        "raw_pct": -10.69,
+        "claims_pct": -24.29
+      },
+      {
+        "domain": "tech_coding",
+        "topic_id": "tech_microservices",
+        "raw_pct": -3.76,
+        "claims_pct": 1.53
+      },
+      {
+        "domain": "startup_business",
+        "topic_id": "biz_startup_fail",
+        "raw_pct": 2.01,
+        "claims_pct": 15.45
+      },
+      {
+        "domain": "startup_business",
+        "topic_id": "biz_pmf",
+        "raw_pct": -18.55,
+        "claims_pct": -22.47
+      },
+      {
+        "domain": "startup_business",
+        "topic_id": "biz_seed_fundraising",
+        "raw_pct": 0.47,
+        "claims_pct": 32.78
+      },
+      {
+        "domain": "startup_business",
+        "topic_id": "biz_cofounder_split",
+        "raw_pct": -23.51,
+        "claims_pct": -18.17
+      },
+      {
+        "domain": "startup_business",
+        "topic_id": "biz_first_hires",
+        "raw_pct": -7.48,
+        "claims_pct": -7.18
+      },
+      {
+        "domain": "startup_business",
+        "topic_id": "biz_remote_teams",
+        "raw_pct": -10.46,
+        "claims_pct": 1.08
+      },
+      {
+        "domain": "news_analysis",
+        "topic_id": "news_inflation_fed",
+        "raw_pct": -18.18,
+        "claims_pct": -7.63
+      },
+      {
+        "domain": "news_analysis",
+        "topic_id": "news_semiconductors",
+        "raw_pct": -0.71,
+        "claims_pct": 6.45
+      },
+      {
+        "domain": "news_analysis",
+        "topic_id": "news_nuclear_energy",
+        "raw_pct": -0.07,
+        "claims_pct": -4.9
+      },
+      {
+        "domain": "news_analysis",
+        "topic_id": "news_housing_zoning",
+        "raw_pct": -5.3,
+        "claims_pct": 18.45
+      },
+      {
+        "domain": "news_analysis",
+        "topic_id": "news_antitrust_tech",
+        "raw_pct": -3.81,
+        "claims_pct": -11.31
+      },
+      {
+        "domain": "news_analysis",
+        "topic_id": "news_climate_grid",
+        "raw_pct": -17.74,
+        "claims_pct": -14.07
+      },
+      {
+        "domain": "academic_cs_ml",
+        "topic_id": "cs_attention",
+        "raw_pct": -9.05,
+        "claims_pct": -0.83
+      },
+      {
+        "domain": "academic_cs_ml",
+        "topic_id": "cs_gnn",
+        "raw_pct": 12.38,
+        "claims_pct": 5.93
+      },
+      {
+        "domain": "academic_cs_ml",
+        "topic_id": "cs_rl_exploration",
+        "raw_pct": 3.71,
+        "claims_pct": 2.08
+      },
+      {
+        "domain": "academic_cs_ml",
+        "topic_id": "cs_federated",
+        "raw_pct": 11.68,
+        "claims_pct": 6.9
+      },
+      {
+        "domain": "academic_cs_ml",
+        "topic_id": "cs_vae",
+        "raw_pct": 16.8,
+        "claims_pct": -6.56
+      },
+      {
+        "domain": "academic_cs_ml",
+        "topic_id": "cs_meta_learning",
+        "raw_pct": 19.7,
+        "claims_pct": 16.6
+      },
+      {
+        "domain": "academic_bio_phys",
+        "topic_id": "sci_protein_fold",
+        "raw_pct": -5.99,
+        "claims_pct": -0.4
+      },
+      {
+        "domain": "academic_bio_phys",
+        "topic_id": "sci_causal_inf",
+        "raw_pct": -14.23,
+        "claims_pct": -4.11
+      },
+      {
+        "domain": "academic_bio_phys",
+        "topic_id": "sci_crispr",
+        "raw_pct": -0.51,
+        "claims_pct": -12.79
+      },
+      {
+        "domain": "academic_bio_phys",
+        "topic_id": "sci_single_cell",
+        "raw_pct": 21.79,
+        "claims_pct": 47.01
+      },
+      {
+        "domain": "academic_bio_phys",
+        "topic_id": "sci_superconduct",
+        "raw_pct": 9.88,
+        "claims_pct": 19.32
+      },
+      {
+        "domain": "academic_bio_phys",
+        "topic_id": "sci_quantum_err",
+        "raw_pct": 1.41,
+        "claims_pct": -3.59
+      },
+      {
+        "domain": "food_lifestyle",
+        "topic_id": "craft_sourdough",
+        "raw_pct": 13.95,
+        "claims_pct": -0.73
+      },
+      {
+        "domain": "food_lifestyle",
+        "topic_id": "craft_espresso",
+        "raw_pct": -16.46,
+        "claims_pct": -1.21
+      },
+      {
+        "domain": "food_lifestyle",
+        "topic_id": "craft_horology",
+        "raw_pct": -16.0,
+        "claims_pct": 4.86
+      },
+      {
+        "domain": "food_lifestyle",
+        "topic_id": "craft_woodworking",
+        "raw_pct": -7.23,
+        "claims_pct": -10.46
+      },
+      {
+        "domain": "food_lifestyle",
+        "topic_id": "craft_cast_iron",
+        "raw_pct": -11.65,
+        "claims_pct": 25.1
+      },
+      {
+        "domain": "food_lifestyle",
+        "topic_id": "craft_pourover",
+        "raw_pct": 2.44,
+        "claims_pct": 14.8
+      },
+      {
+        "domain": "humanities_criticism",
+        "topic_id": "hum_grief_essay",
+        "raw_pct": -11.28,
+        "claims_pct": -9.11
+      },
+      {
+        "domain": "humanities_criticism",
+        "topic_id": "hum_lit_narrator",
+        "raw_pct": -10.4,
+        "claims_pct": -12.07
+      },
+      {
+        "domain": "humanities_criticism",
+        "topic_id": "hum_film_cinematog",
+        "raw_pct": -4.31,
+        "claims_pct": -2.09
+      },
+      {
+        "domain": "humanities_criticism",
+        "topic_id": "hum_brutalism",
+        "raw_pct": -17.37,
+        "claims_pct": -23.18
+      },
+      {
+        "domain": "humanities_criticism",
+        "topic_id": "hum_translation",
+        "raw_pct": -11.31,
+        "claims_pct": 10.15
+      },
+      {
+        "domain": "humanities_criticism",
+        "topic_id": "hum_stoicism_phil",
+        "raw_pct": -8.81,
+        "claims_pct": -16.21
+      }
+    ]
+  }
 }

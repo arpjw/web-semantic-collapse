@@ -34,7 +34,7 @@
     <section id="event-study">
       <h2>1. Quarterly Event-Study Around ChatGPT (2021–2026)</h2>
       <p class="section-desc">
-        40 representative topics sampled across 24 consecutive quarters (k = 12 unique sources per quarter, 15 bootstrap draws). Every topic is indexed to its own 2021–2022 pre-ChatGPT baseline (= 100) so within-topic trajectories are directly comparable.
+        120 representative topics (12 per domain) sampled across 24 consecutive quarters (k = 12 unique sources per quarter, 15 bootstrap draws). Every topic is indexed to its own 2021–2022 pre-ChatGPT baseline (= 100) so within-topic trajectories are directly comparable.
       </p>
       <div class="card">
         <div class="controls-row" id="q-metric-btns">
@@ -143,10 +143,15 @@
     </section>
 
     <section id="robustness">
-      <h2>5. Fixed-Publication Panel &amp; Methodological Controls</h2>
+      <h2>5. Mechanisms, Controls &amp; Forensic Evidence</h2>
       <p class="section-desc">
-        To rule out Exa index-composition drift, we tracked 15 fixed websites longitudinally (same domain in 2018–2022 vs. 2023–2026) and verified results against a second independent embedding model and model-free compression.
+        Four independent checks rule out retrieval artifacts and separate conceptual collapse from prose style: non-neural BM25 keyword search, cross-site <code>findSimilar</code> clone density, style-stripped atomic claim decomposition, and a 15-site longitudinal panel.
       </p>
+      <div id="mechanisms-grid" class="kpi-grid" style="margin-bottom:20px;"></div>
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="margin:0 0 10px;font-size:15px;">Forensic Side-by-Side: What Collapse Actually Looks Like (2019 vs. 2025)</h3>
+        <div id="forensic-grid" class="two-col"></div>
+      </div>
       <div class="card" style="margin-bottom:20px;">
         <h3 style="margin:0 0 12px;font-size:15px;">Within-Site Longitudinal Drift (15 Fixed Publications, 2018–22 → 2023–26)</h3>
         <div style="overflow-x:auto;">

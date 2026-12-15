@@ -125,8 +125,8 @@ def fig1_quarterly_hero(stats, quarterly):
     its_web = stats["its"]["quarterly_non_academic_orth"]
     its_acad = stats["its"]["quarterly_academic_orth"]
     subtitle = (
-        f"Query-density-invariant diversity (2021 MiniLM, k=12 unique sources/qtr, 95% CI). "
-        f"Web post-2022 slope p={its_web['post_slope']['p']:.1e}; Academic p={its_acad['post_slope']['p']:.2f}."
+        f"120 topics × 24 quarters (k=12 unique sources/qtr, 95% CI, 2021 MiniLM). "
+        f"Web slope-break p={its_web['slope_change']['p']:.4f} (post p={its_web['post_slope']['p']:.1e}); Academic p={its_acad['post_slope']['p']:.2f}."
     )
     fig.suptitle("Semantic Collapse of the Public Web After ChatGPT (2021–2026)", fontsize=15, fontweight="bold", x=0.06, ha="left", y=0.97)
     ax.set_title(subtitle, fontsize=9.0, color="#52525B", loc="left", pad=10)
@@ -358,12 +358,99 @@ def fig4_robustness(stats, annual, panel):
     print("Saved", out)
 
 
+def fig5_mechanisms_and_controls(stats):
+    if "clone_density" not in stats or "claim_decomposition" not in stats or "keyword_control" not in stats:
+        print("Skipping fig5 (upgrade stats not yet present)")
+        return
+
+    fig, axes = plt.subplots(1, 3, figsize=(15.0, 5.4), dpi=300)
+
+    # Panel A: findSimilar Clone Density (2019 vs 2025)
+    ax = axes[0]
+    cd = stats["clone_density"]
+    labels = ["Public Web\n(8 domains)", "Academic Papers\n(CS/ML + Bio/Phys)"]
+    v19 = [cd["web"]["clones_75_2019"], cd["academic"]["clones_75_2019"]]
+    v25 = [cd["web"]["clones_75_2025"], cd["academic"]["clones_75_2025"]]
+    x = np.arange(len(labels))
+    w = 0.34
+    ax.bar(x - w / 2, v19, width=w, color="#2B5B84", alpha=0.88, label="2019 (Pre-ChatGPT)")
+    ax.bar(x + w / 2, v25, width=w, color="#C83E2B", alpha=0.90, label="2025 (Post-ChatGPT)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=9.2, fontweight="bold")
+    ax.set_ylabel("Cross-Site Near-Clones / Article (cos ≥ 0.75)", fontsize=9.2, fontweight="bold")
+    ax.set_title("A. Cross-Site Clone Density (findSimilar)", fontsize=10.5, fontweight="bold", loc="left")
+    ax.grid(axis="y", alpha=0.55)
+    ax.legend(fontsize=8.2, frameon=True, facecolor="#FFFFFF", loc="upper right")
+    ax.set_ylim(0, max(v25) * 1.32)
+    ax.text(0 + w / 2, v25[0] + 0.08, f"{cd['web']['clones_75_mult']:.2f}×\n(p<.0001)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#C83E2B")
+    ax.text(1 + w / 2, v25[1] + 0.08, f"{cd['academic']['clones_75_mult']:.2f}×\n(p=.74)", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#52525B")
+
+    # Panel B: Style-Stripped Claim Decomposition (Ideas vs Prose)
+    ax = axes[1]
+    clm = stats["claim_decomposition"]
+    dom_clm = pd.DataFrame(clm["by_domain"]).sort_values("claims_pct", ascending=True)
+    y = np.arange(len(dom_clm))
+    ax.barh(y - 0.18, dom_clm["raw_pct"], height=0.34, color="#A1A1AA", alpha=0.85, label="Raw Prose Δ%")
+    c_clm = ["#C83E2B" if v < 0 else "#1D7A74" for v in dom_clm["claims_pct"]]
+    ax.barh(y + 0.18, dom_clm["claims_pct"], height=0.34, color=c_clm, alpha=0.92, label="Style-Stripped Claims Δ%")
+    ax.axvline(0, color="#18181B", linewidth=1.0)
+    ax.set_yticks(y)
+    ax.set_yticklabels([SHORT_NAMES[d] for d in dom_clm["domain"]], fontsize=8.0)
+    ax.invert_yaxis()
+    ax.grid(axis="x", alpha=0.55)
+    ax.xaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
+    ax.set_xlabel("2019 → 2025 Orth. Vendi Change (%)", fontsize=8.8, fontweight="bold")
+    ax.set_title(f"B. Ideas vs. Prose (r={clm['corr_r']:.2f}, n=60 topics)", fontsize=10.5, fontweight="bold", loc="left")
+    ax.legend(fontsize=7.6, frameon=True, facecolor="#FFFFFF", loc="lower left")
+
+    # Panel C: Non-Neural Keyword Search Control vs Neural Search
+    ax = axes[2]
+    kw = stats["keyword_control"]
+    # Compute neural mean across non-academic and academic domains for side-by-side comparison
+    doms_df = pd.DataFrame(stats["domains"])
+    neural_web = doms_df[~doms_df["domain"].str.startswith("academic_")]["vendi_orth_pct"].mean()
+    neural_acad = doms_df[doms_df["domain"].str.startswith("academic_")]["vendi_orth_pct"].mean()
+
+    cats = ["Public Web", "Academic Papers"]
+    neural_vals = [neural_web, neural_acad]
+    kw_vals = [kw["web"]["orth_pct"], kw["academic"]["orth_pct"]]
+    x3 = np.arange(len(cats))
+    ax.bar(x3 - w / 2, neural_vals, width=w, color="#C83E2B", alpha=0.88, label="Exa Neural Search (300 topics)")
+    ax.bar(x3 + w / 2, kw_vals, width=w, color="#18181B", alpha=0.82, label="Exa Keyword/BM25 Control (60 topics)")
+    ax.axhline(0, color="#18181B", linewidth=1.0)
+    ax.set_xticks(x3)
+    ax.set_xticklabels(cats, fontsize=9.2, fontweight="bold")
+    ax.yaxis.set_major_formatter(mtick.PercentFormatter(decimals=0))
+    ax.set_ylabel("Pre → Post Orth. Vendi Change (%)", fontsize=9.0, fontweight="bold")
+    ax.set_title("C. Non-Neural Retrieval Control (BM25)", fontsize=10.5, fontweight="bold", loc="left")
+    ax.grid(axis="y", alpha=0.55)
+    ax.legend(fontsize=7.8, frameon=True, facecolor="#FFFFFF", loc="lower right")
+    ax.set_ylim(min(neural_web, kw["web"]["orth_pct"]) - 2.6, max(neural_acad, 2.5) + 1.8)
+    ax.text(0 - w / 2, neural_vals[0] - 0.35, f"{neural_vals[0]:+.1f}%", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#C83E2B")
+    ax.text(1 - w / 2, neural_vals[1] + 0.25, f"{neural_vals[1]:+.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#C83E2B")
+    ax.text(0 + w / 2, kw_vals[0] - 0.35, f"{kw_vals[0]:+.1f}%\n(p<.0001)", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#18181B")
+    ax.text(1 + w / 2, kw_vals[1] - 0.35, f"{kw_vals[1]:+.1f}%\n(p=.15)", ha="center", va="top", fontsize=8.4, color="#52525B")
+
+    fig.suptitle("Mechanisms & Controls: Near-Clones Doubled, 41% Survives Style-Stripping, and BM25 Agrees", fontsize=13.8, fontweight="bold", x=0.03, ha="left", y=0.98)
+    fig.text(
+        0.03, 0.015,
+        f"A: 397 balanced seeds (2019 vs 2025, same-year cross-site findSimilar) | B: gpt-4o-mini atomic claims on 1,440 docs | C: pure keyword (BM25) search (k=5) rules out neural-ranker confound",
+        fontsize=8.0, color="#52525B",
+    )
+    plt.tight_layout(rect=[0.01, 0.045, 0.99, 0.93])
+    out = FIG_DIR / "fig5_mechanisms_and_controls.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    print("Saved", out)
+
+
 def main():
     stats, annual, quarterly, panel, topics = load_data()
     fig1_quarterly_hero(stats, quarterly)
     fig2_style_vs_substance(stats)
     fig3_collapse_leaderboard(stats, topics)
     fig4_robustness(stats, annual, panel)
+    fig5_mechanisms_and_controls(stats)
 
 
 if __name__ == "__main__":
