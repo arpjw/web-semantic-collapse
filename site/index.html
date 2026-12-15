@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic Collapse of the Web (2018–2026)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="tooltip" class="tooltip"></div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Empirical Study · Exa Date-Bounded Neural Corpus</div>
+      <h1>Semantic Collapse of the Public Web (2018–2026)</h1>
+      <p class="lead">
+        Did LLMs actually homogenize the ideas on the internet, or only its phrasing? Using date-bounded Exa neural search across 300 timeless topics, 24 quarters around ChatGPT's release, and a 15-site longitudinal panel, we separate <strong>conceptual diversity</strong> from <strong>surface style</strong>.
+      </p>
+      <div id="kpi-grid" class="kpi-grid"></div>
+    </div>
+  </header>
+
+  <nav class="section-nav">
+    <div class="container">
+      <a href="#event-study">1. Quarterly Event-Study</a>
+      <a href="#time-machine">2. 2D Embedding Time-Machine</a>
+      <a href="#style-substance">3. Style vs. Substance</a>
+      <a href="#leaderboard">4. 300-Topic Collapse Index</a>
+      <a href="#robustness">5. Fixed-Site Panel &amp; Methodology</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="event-study">
+      <h2>1. Quarterly Event-Study Around ChatGPT (2021–2026)</h2>
+      <p class="section-desc">
+        40 representative topics sampled across 24 consecutive quarters (k = 12 unique sources per quarter, 15 bootstrap draws). Every topic is indexed to its own 2021–2022 pre-ChatGPT baseline (= 100) so within-topic trajectories are directly comparable.
+      </p>
+      <div class="card">
+        <div class="controls-row" id="q-metric-btns">
+          <button class="pill-btn active" data-metric="vendi_orth">Orthogonal Vendi (Density-Invariant)</button>
+          <button class="pill-btn" data-metric="vendi_semantic">Raw Semantic Vendi</button>
+          <button class="pill-btn" data-metric="gzip_ratio">Model-Free gzip Ratio</button>
+          <button class="pill-btn" data-metric="llm_markers">LLM Lexical Markers / 1k</button>
+        </div>
+        <div id="quarterly-chart" class="svg-wrap"></div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot" style="background:#c83e2b"></span>Commercial SEO, Health, Marketing &amp; Coding</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Startups, News, Craft &amp; Humanities</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#2b5b84"></span>Academic Research Papers (arXiv / Journals)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="time-machine">
+      <h2>2. 2D Embedding Cloud Time-Machine (2018 → 2026)</h2>
+      <p class="section-desc">
+        Select any of the 30 showcase topics and scrub the year slider (or press Play) to watch the 2D PCA projection of the top 15 unique-domain pages contract or hold steady over time. Click any dot to inspect the actual article.
+      </p>
+      <div class="card">
+        <div class="controls-row">
+          <select id="cloud-select" aria-label="Select showcase topic"></select>
+          <button class="pill-btn" id="play-btn">Play 2018 → 2026</button>
+          <span id="cloud-stats-badge" style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);"></span>
+        </div>
+        <div class="slider-bar">
+          <span class="year-badge" id="year-label">2019</span>
+          <input type="range" id="year-slider" min="2018" max="2026" step="1" value="2019" />
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--subtle);" id="radius-label">Spread radius: —</span>
+        </div>
+        <div class="cloud-layout">
+          <div id="cloud-svg-wrap" class="svg-wrap"></div>
+          <div class="doc-inspector" id="doc-inspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="style-substance">
+      <h2>3. Style vs. Substance Across 10 Domains</h2>
+      <p class="section-desc">
+        Comparing LLM vocabulary adoption (post-2023 / pre-2022 marker multiplier) against true query-invariant semantic diversity shift across all 300 topics.
+      </p>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:15px;">Style vs. Substance Quadrant</h3>
+          <div id="quadrant-chart" class="svg-wrap"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:15px;">Domain Collapse Index (30 topics each)</h3>
+          <div style="overflow-x:auto;">
+            <table id="domain-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th class="num">Orth. Vendi Δ</th>
+                  <th class="num">p-val</th>
+                  <th class="num">gzip Δ</th>
+                  <th class="num">LLM ×</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leaderboard">
+      <h2>4. The 300-Topic Web Collapse Index</h2>
+      <p class="section-desc">
+        Search, filter by domain, and sort all 300 timeless topics by semantic collapse, model-free compression shift, or LLM phrasing surge.
+      </p>
+      <div class="card">
+        <div class="controls-row">
+          <input type="text" id="topic-search" placeholder="Search 300 topics (e.g. python, sleep, crispr)..." style="min-width:260px;" />
+          <select id="domain-filter"></select>
+          <select id="topic-sort">
+            <option value="vendi_orth_pct_asc">Most Collapsed First</option>
+            <option value="vendi_orth_pct_desc">Most Resilient First</option>
+            <option value="gzip_delta_asc">Most Redundant (gzip) First</option>
+            <option value="llm_mult_desc">Highest LLM Marker Surge</option>
+          </select>
+          <span id="topic-count" style="font-family:var(--font-mono);font-size:12.5px;color:var(--subtle);"></span>
+        </div>
+        <div style="overflow-x:auto;max-height:540px;overflow-y:auto;">
+          <table id="topic-table">
+            <thead>
+              <tr>
+                <th>Topic Query</th>
+                <th>Domain</th>
+                <th class="num">Pre → Post</th>
+                <th class="num">Orth. Δ%</th>
+                <th class="bar-cell">Shift</th>
+                <th class="num">gzip Δ</th>
+                <th class="num">LLM ×</th>
+                <th>2018–26</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="robustness">
+      <h2>5. Fixed-Publication Panel &amp; Methodological Controls</h2>
+      <p class="section-desc">
+        To rule out Exa index-composition drift, we tracked 15 fixed websites longitudinally (same domain in 2018–2022 vs. 2023–2026) and verified results against a second independent embedding model and model-free compression.
+      </p>
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="margin:0 0 12px;font-size:15px;">Within-Site Longitudinal Drift (15 Fixed Publications, 2018–22 → 2023–26)</h3>
+        <div style="overflow-x:auto;">
+          <table id="panel-table">
+            <thead>
+              <tr>
+                <th>Website</th>
+                <th>Category</th>
+                <th class="num">Pre Orth. Vendi</th>
+                <th class="num">Post Orth. Vendi</th>
+                <th class="num">Δ%</th>
+                <th class="bar-cell">Shift</th>
+                <th class="num">gzip Δ</th>
+                <th class="num">LLM ×</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Orthogonal Vendi Score</h3>
+          <p>
+            A denser 2026 search index naturally pulls top-k results closer to the query vector q. We project every document embedding onto the orthogonal complement q⊥ before computing the Vendi Score exp(−∑ λᵢ log λᵢ), making diversity geometrically invariant to radial query density.
+          </p>
+        </div>
+        <div class="method-card">
+          <h3>Pre-ChatGPT Frozen Embeddings</h3>
+          <p>
+            Primary embeddings use sentence-transformers/all-MiniLM-L6-v2 (released 2021, pre-ChatGPT) to eliminate post-2023 training-data leakage, cross-checked against BAAI/bge-small-en-v1.5 and model-free gzip cross-document compression.
+          </p>
+        </div>
+        <div class="method-card">
+          <h3>Evergreen Overwrite Filtering</h3>
+          <p>
+            Commercial SEO domains frequently rewrite old URLs in place ("in 2026") while preserving 2018–2021 publishedDate metadata. We detect and exclude future-year overwrites before computing any metric.
+          </p>
+        </div>
+        <div class="method-card">
+          <h3>Interrupted Time Series (FE)</h3>
+          <p>
+            Significance tests use topic-fixed-effects interrupted time-series regressions with topic-clustered Liang–Zeger standard errors, testing both pre-2023 trend flatness and post-2022 slope break.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built with Exa date-bounded neural search · Code &amp; data pipeline in <strong>arpjw/web-semantic-collapse</strong>.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
